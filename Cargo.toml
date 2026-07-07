@@ -1,0 +1,32 @@
+# EasyEconomy —— Ember(Pumpkin) 多货币经济插件（独立工作区）。
+#
+# 本项目【不属于】Ember 仓库，通过 path 依赖隔壁的 ../Ember 服务端源码编译。
+# native 插件必须与它要加载进的服务端同源编译，故要求 Ember 仓库位于 ../Ember。
+[workspace]
+resolver = "3"
+members = ["easyeconomy", "easyeconomy-api"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "GPL-3.0"
+
+[workspace.dependencies]
+# —— 隔壁 Ember 服务端 crate（path 依赖，需 Ember 位于 ../Ember）——
+pumpkin = { path = "../Ember/pumpkin" }
+pumpkin-api-macros = { path = "../Ember/pumpkin-api-macros" }
+pumpkin-util = { path = "../Ember/pumpkin-util" }
+pumpkin-protocol = { path = "../Ember/pumpkin-protocol" }
+
+# —— 本项目内部 crate ——
+easyeconomy-api = { path = "easyeconomy-api" }
+
+# —— 第三方依赖（版本对齐 Ember 以便依赖树统一）——
+tokio = { version = "1", default-features = false }
+sqlx = { version = "0.8", default-features = false, features = ["mysql", "runtime-tokio", "tls-rustls"] }
+uuid = { version = "1", default-features = false, features = ["v4", "std"] }
+tracing = { version = "0.1", default-features = false, features = ["std"] }
+serde = { version = "1", default-features = false, features = ["derive", "std"] }
+toml = { version = "1", default-features = false, features = ["parse", "display", "serde"] }
+rand = { version = "0.10", default-features = false, features = ["std", "thread_rng"] }

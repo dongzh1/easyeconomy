@@ -1,0 +1,31 @@
+[package]
+name = "easyeconomy"
+description = "EasyEconomy — a native Ember(Pumpkin) plugin: multi-currency economy backed by MySQL."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+# Native plugins are loaded as dynamic libraries by the Pumpkin plugin loader.
+[lib]
+crate-type = ["cdylib"]
+doctest = false
+
+[dependencies]
+pumpkin.workspace = true
+pumpkin-api-macros.workspace = true
+pumpkin-util.workspace = true
+pumpkin-protocol = { workspace = true, features = ["default"] }
+easyeconomy-api.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "sync", "macros", "time"] }
+sqlx.workspace = true
+uuid.workspace = true
+tracing.workspace = true
+serde.workspace = true
+toml.workspace = true
+rand.workspace = true
+
+# `tokio` is pulled in through the `#[plugin_impl]` macro expansion (GLOBAL_RUNTIME),
+# which cargo-machete cannot see; declare it used to avoid a false positive.
+[package.metadata.cargo-machete]
+ignored = ["tokio"]
